@@ -73,7 +73,6 @@ public class Cache<K, V extends Identifiable<K>> implements Durable<Duration> {
 
         Entry {
             requireNonNull(value, "Value must not be null");
-            assert insertedAt > 0 : "Insertion time must be greater than 0";
         }
     }
 }

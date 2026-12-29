@@ -2,7 +2,9 @@ package dev.lumenmp.common.repository;
 
 import dev.lumenmp.common.identifier.Identifiable;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.requireNonNull;
@@ -19,6 +21,10 @@ public class Repository<K, V extends Identifiable<K>> {
 
     public Repository(final Map<K, V> repository) {
         this.repository = requireNonNull(repository, "Repository must not be null");
+    }
+
+    public Collection<V> values() {
+        return List.copyOf(this.repository.values());
     }
 
     public void insert(final V value) {
